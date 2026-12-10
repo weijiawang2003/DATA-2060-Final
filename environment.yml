@@ -1,0 +1,13 @@
+name: data2060-cart
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14
+  - numpy=2.5.2
+  - scikit-learn=1.9.0
+  - pandas=3.0.5
+  - matplotlib=3.11.1
+  - pytest=9.1.1
+  - jupyterlab=4.6.4
+  - ipykernel=7.3.0
+  - nbconvert=7.17.1
