@@ -6,20 +6,24 @@ The whole project is one notebook, [`src/cart_classifier.ipynb`](src/cart_classi
 
 1. **Overview.** The representation, loss and optimizer of CART, with equations and pseudo-code.
 2. **Model.** The `CARTClassifier` class, written with Python and NumPy only.
-3. **Check model.** 51 unit tests, then a node-by-node comparison with scikit-learn on public datasets.
+3. **Check model.** 61 unit tests, then a node-by-node comparison with scikit-learn on public datasets.
 4. **References.**
 
 ## Results
 
 | Check | Result |
 |---|---|
-| Unit tests | 51 of 51 pass |
+| Unit tests | 61 of 61 pass |
 | Breast cancer, iris and wine data, 600 hyperparameter and seed settings each | 1,800 of 1,800 trees identical to scikit-learn's |
+| Predicted probabilities for every row and class over those 1,800 settings | 1,273,200 compared, 0 differ; largest difference exactly 0 |
+| Thresholds, node class proportions, training and test accuracy over those settings | largest difference exactly 0 |
+| Random number generator, compared with the one compiled into scikit-learn | same output on 2,005 of 2,005 states |
+| Iris, 1,000 seeds, where two first splits are exactly tied | same first split and same tree as scikit-learn for every seed |
 | 600 random problems with planted ties | no unexplained difference |
 
 "Identical" means the same nodes, the same split feature and bit-identical threshold in every node, the same class proportions, and exactly equal predicted labels and probabilities on training and test rows.
 
-scikit-learn breaks ties between equally good splits by visiting the features in a pseudo-random order, so its trees depend on `random_state`. `CARTClassifier` reproduces that order, which is why the same seed gives the same tree.
+scikit-learn breaks ties between equally good splits by visiting the features in a pseudo-random order, so its trees depend on `random_state`. `CARTClassifier` reproduces scikit-learn's random number generator and that order, which is why the same seed gives the same tree. The only non-zero difference in the comparison above is in the last bit of some entropy node impurities (at most 2.2e-16 on Apple Silicon), which changes no split or prediction.
 
 ### One known limit
 
@@ -82,6 +86,7 @@ Exact agreement was checked against scikit-learn 1.9.0. Other versions may break
 ├── cart_regression_tree.ipynb   earlier regression-tree draft
 ├── environment.yml
 ├── LICENSE
+├── presentation.pdf             slides of the final presentation
 ├── README.md
 └── report.pdf                   PDF export of the notebook
 ```
@@ -96,8 +101,8 @@ The four datasets come from the UCI Machine Learning Repository and are distribu
 |---|---|
 | Weijia Wang | [@weijiawang2003](https://github.com/weijiawang2003) |
 | Daniel Ding | [@danielding110](https://github.com/danielding110) |
-| Tanush Garg | to be added |
-| Thomas Lin | to be added |
+| Tanush Garg | [@gargtan123](https://github.com/gargtan123) |
+| Thomas Lin | [@thomaslin312](https://github.com/thomaslin312) |
 
 ## License
 
