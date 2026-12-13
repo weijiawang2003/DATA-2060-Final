@@ -83,7 +83,6 @@ Exact agreement was checked against scikit-learn 1.9.0. Other versions may break
 ├── figures/                     figures written by the notebook
 ├── src/
 │   └── cart_classifier.ipynb    the report: overview, model, checks, references
-├── cart_regression_tree.ipynb   earlier regression-tree draft
 ├── environment.yml
 ├── LICENSE
 ├── presentation.pdf             slides of the final presentation
